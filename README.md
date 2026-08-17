@@ -1,3 +1,5 @@
+
+
 # spring-boot-grace-shutdown
 
 注意事项：
@@ -23,12 +25,13 @@
 
 ```yaml
 management:
-    shutdown:
-        enabled: true #是否开启优雅停机
-        shutdown-time: 30 #强制停机时间(默认60)
-        shutdown-time-unit: SECONDS   #强制停机时间单位(默认SECONDS)
-        health-wait-time: 10 #关闭前等待健康监测时间(默认10),即在请求shutdown接口时,会延时这个时间进行Shutdown操作
-        health-wait-time-unit: SECONDS   #关闭前等待健康监测时间单位(默认SECONDS),即在请求shutdown接口时,会延时这个时间进行Shutdown操作
+    endpoint:
+        shutdown:
+            enabled: true #是否开启优雅停机
+            shutdown-time: 30 #强制停机时间(默认60)
+            shutdown-time-unit: SECONDS   #强制停机时间单位(默认SECONDS)
+            health-wait-time: 10 #关闭前等待健康监测时间(默认10),即在请求shutdown接口时,会延时这个时间进行Shutdown操作
+            health-wait-time-unit: SECONDS   #关闭前等待健康监测时间单位(默认SECONDS),即在请求shutdown接口时,会延时这个时间进行Shutdown操作
 ```
 
 * 5 . 应用启动后请求接口`POST:/actuator/shutdown`即可
